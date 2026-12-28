@@ -1,6 +1,6 @@
 import pokeapi as poke
 
 
-pikachu = poke.get_pokemon(25)
+pikachu = poke.get_pokemon(26)
 
-print(pikachu["id"])
+print(pikachu)
