@@ -34,10 +34,7 @@ with st.form("guess_form"):
 if submitted and not st.session_state.game_over:
     if guess == pokemon["name"].lower():
         st.session_state.game_over = True
-        st.success(
-            f"Correct! The Pokémon is {pokemon['name'].title()}. "
-            f"You guessed in {st.session_state.guesses + 1} tries!"
-        )
+        st.rerun()
     else:
         st.session_state.guesses += 1
         st.error("That's not the Pokémon. Try again!")
@@ -59,6 +56,10 @@ if not st.session_state.game_over:
         )
         st.write(f"Flavor text: {censored_text}")
 else:
+    st.success(
+        f"Correct! The Pokémon is {pokemon['name'].title()}. "
+        f"You guessed in {st.session_state.guesses + 1} tries!"
+    )
     if st.button("Play Again"):
         st.session_state.clear()
         st.rerun()
